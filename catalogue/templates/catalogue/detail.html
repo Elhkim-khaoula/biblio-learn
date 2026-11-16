@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+{% extends "base.html" %}
+
+{% block title %}
+    {{ ressource.titre }} - BiblioLearn
+{% endblock %}
+
+{% block content %}
+
+<div class="resource-detail">
+
+    <!-- Titre -->
+    <h2>{{ ressource.titre }}</h2>
+
+    <!-- Badges -->
+    <p>
+        <span class="badge badge-type">
+            {{ ressource.get_type_ressource_display }}
+        </span>
+
+        {% if ressource.disponible %}
+            <span class="badge badge-ok">Disponible</span>
+        {% else %}
+            <span class="badge badge-ko">Indisponible</span>
+        {% endif %}
+    </p>
+
+    <!-- Informations -->
+    <ul class="resource-info">
+
+        <li>
+            <strong>Catégorie</strong>
+            <p>{{ ressource.categorie.nom }}</p>
+        </li>
+
+        <li>
+            <strong>Année</strong>
+            <p>{{ ressource.annee|default:"Non renseignée" }}</p>
+        </li>
+
+        <li>
+            <strong>Date d'ajout</strong>
+            <p>{{ ressource.date_ajout|date:"d/m/Y" }}</p>
+        </li>
+
+    </ul>
+
+    <!-- Résumé -->
+    <h3>Résumé de la ressource</h3>
+
+    <div class="resource-summary">
+        {{ ressource.resume|default:"Aucun résumé pour cette ressource." }}
+    </div>
+
+    <a href="{% url 'catalogue:liste' %}">
+        ← Retour au catalogue
+    </a>
+
+</div>
+
+{% endblock %}

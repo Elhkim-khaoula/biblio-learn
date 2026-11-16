@@ -312,3 +312,195 @@ footer p {
         scroll-behavior: auto !important;
     }
 }
+
+
+/* =========================================
+   BIBLIOLEARN - CATALOGUE
+========================================= */
+
+/* Zone du catalogue */
+.catalogue-container {
+    width: 100%;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(40, 35, 100, 0.08);
+    overflow: hidden;
+}
+
+/* Tableau */
+.catalogue-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 25px;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* En-tête */
+.catalogue-table thead {
+    background: linear-gradient(120deg, #373078, #6c63ff);
+    color: white;
+}
+
+.catalogue-table th {
+    padding: 17px 15px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+}
+
+/* Cellules */
+.catalogue-table td {
+    padding: 17px 15px;
+    border-bottom: 1px solid #eeeeff;
+    font-size: 14px;
+    color: #45455c;
+    vertical-align: middle;
+}
+
+/* Lignes */
+.catalogue-table tbody tr {
+    transition: all 0.25s ease;
+}
+
+.catalogue-table tbody tr:hover {
+    background: #f5f4ff;
+    transform: scale(1.002);
+}
+
+.catalogue-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Titre de la ressource */
+.resource-title {
+    color: #5147d9;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.resource-title:hover {
+    color: #00a98d;
+    text-decoration: underline;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-ok {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-ko {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Types de ressources */
+.badge-type {
+    background: #ede9fe;
+    color: #6c63ff;
+}
+
+/* Barre de recherche */
+.catalogue-search {
+    display: flex;
+    gap: 12px;
+    max-width: 600px;
+    margin: 25px 0;
+}
+
+.catalogue-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+.catalogue-search button {
+    white-space: nowrap;
+}
+
+/* Nombre de ressources */
+.catalogue-count {
+    color: #77758e;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+/* Page détail */
+.resource-detail {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(40, 35, 100, 0.08);
+    margin-top: 25px;
+}
+
+.resource-detail h2 {
+    margin-bottom: 25px;
+}
+
+.resource-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.resource-info li {
+    background: #f5f4ff;
+    border: 1px solid #e8e5ff;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.resource-summary {
+    background: #f8f8ff;
+    border-left: 4px solid #6c63ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .catalogue-container {
+        padding: 15px;
+    }
+
+    .catalogue-table {
+        min-width: 700px;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .catalogue-search {
+        flex-direction: column;
+    }
+
+    .catalogue-search button {
+        width: 100%;
+    }
+
+    .resource-detail {
+        padding: 22px;
+    }
+}

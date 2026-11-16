@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from .forms import ContactForm
+from catalogue.models import Ressource
 
 # Create your views here.
 
@@ -17,7 +18,7 @@ def accueil(request):
             "Mini-cours"
         ],
 
-        "nb_ressources": 15
+        "nb_ressources": Ressource.objects.count(),
     }
 
     return render(request, "pages/accueil.html", contexte)

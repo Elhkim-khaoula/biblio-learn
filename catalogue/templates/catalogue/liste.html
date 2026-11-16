@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+{% extends "base.html" %}
+
+{% block title %}Catalogue - BiblioLearn{% endblock %}
+
+{% block content %}
+
+<div class="catalogue-container">
+
+    {% if categorie %}
+        <h2>Catalogue : {{ categorie.nom }}</h2>
+    {% else %}
+        <h2>Notre catalogue</h2>
+    {% endif %}
+
+    <p class="catalogue-count">
+        {{ ressources|length }} ressource(s) trouvée(s).
+    </p>
+
+    <!-- Recherche -->
+    <form method="get" class="catalogue-search">
+        <input
+            type="text"
+            name="q"
+            placeholder="Rechercher une ressource..."
+            value="{{ q|default:'' }}"
+        >
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <p>
+        <a href="{% url 'catalogue:categories' %}">
+            Voir toutes les catégories
+        </a>
+    </p>
+
+    <!-- Tableau -->
+    <div class="table-responsive">
+        <table class="catalogue-table">
+
+            <thead>
+                <tr>
+                    <th>Titre</th>
+                    <th>Type</th>
+                    <th>Catégorie</th>
+                    <th>Année</th>
+                    <th>Disponibilité</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for ressource in ressources %}
+
+                <tr>
+                    <td>
+                        <a
+                            class="resource-title"
+                            href="{% url 'catalogue:detail' ressource.pk %}"
+                        >
+                            {{ ressource.titre }}
+                        </a>
+                    </td>
+
+                    <td>
+                        <span class="badge badge-type">
+                            {{ ressource.get_type_ressource_display }}
+                        </span>
+                    </td>
+
+                    <td>{{ ressource.categorie.nom }}</td>
+
+                    <td>{{ ressource.annee|default:"-" }}</td>
+
+                    <td>
+                        {% if ressource.disponible %}
+                            <span class="badge badge-ok">
+                                Disponible
+                            </span>
+                        {% else %}
+                            <span class="badge badge-ko">
+                                Indisponible
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5">
+                        Aucune ressource pour le moment.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
