@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+
+{% extends "base.html" %}
+
+{% block title %}Catégories - BiblioLearn{% endblock %}
+
+{% block content %}
+
+<h2>Nos catégories</h2>
+
+<ul>
+    {% for categorie in categories %}
+        <li>
+            <a href="{% url 'catalogue:par_categorie' categorie.pk %}">
+                {{ categorie.nom }}
+            </a>
+            ({{ categorie.ressources.count }} ressources)
+        </li>
+    {% empty %}
+        <li>Aucune catégorie disponible.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
