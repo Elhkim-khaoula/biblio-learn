@@ -1,5 +1,5 @@
 from django.shortcuts import get_object_or_404, render
-from .models import Ressource, Categorie
+from .models import Ressource, Categorie, Auteur
 from django.db.models import Count
 
 
@@ -26,3 +26,12 @@ def par_categorie(request, pk):
         "categorie": categorie,
         "q": ""
     })
+
+def par_auteur(request, pk):
+    auteur = get_object_or_404(Auteur, pk=pk)
+    ressources = auteur.ressources.select_related("categorie")
+    return render(
+        request,
+        "catalogue/liste.html",
+        {"ressources": ressources, "auteur": auteur},
+)

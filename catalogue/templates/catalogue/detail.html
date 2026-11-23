@@ -2,61 +2,45 @@
 
 {% extends "base.html" %}
 
-{% block title %}
-    {{ ressource.titre }} - BiblioLearn
-{% endblock %}
+{% block title %}{{ ressource.titre }} - BiblioLearn{% endblock %}
 
 {% block content %}
 
-<div class="resource-detail">
+<h2>{{ ressource.titre }}</h2>
 
-    <!-- Titre -->
-    <h2>{{ ressource.titre }}</h2>
+<p>
+    <span class="badge">{{ ressource.get_type_ressource_display }}</span>
 
-    <!-- Badges -->
-    <p>
-        <span class="badge badge-type">
-            {{ ressource.get_type_ressource_display }}
-        </span>
+    {% if ressource.disponible %}
+        <span class="badge badge-ok">Disponible</span>
+    {% else %}
+        <span class="badge badge-ko">Indisponible</span>
+    {% endif %}
+</p>
 
-        {% if ressource.disponible %}
-            <span class="badge badge-ok">Disponible</span>
-        {% else %}
-            <span class="badge badge-ko">Indisponible</span>
-        {% endif %}
-    </p>
+<ul>
+    <li>Catégorie : {{ ressource.categorie.nom }}</li>
 
-    <!-- Informations -->
-    <ul class="resource-info">
+    <li>
+        Auteur(s) :
+        {% for a in ressource.auteurs.all %}
+            <a href="{% url 'catalogue:par_auteur' a.pk %}">{{ a }}</a>
+            {% if not forloop.last %}, {% endif %}
+        {% empty %}
+            non renseigné
+        {% endfor %}
+    </li>
 
-        <li>
-            <strong>Catégorie</strong>
-            <p>{{ ressource.categorie.nom }}</p>
-        </li>
+    <li>Année : {{ ressource.annee|default:"non renseignée" }}</li>
+    <li>Ajoutée le {{ ressource.date_ajout|date:"d/m/Y" }}</li>
+</ul>
 
-        <li>
-            <strong>Année</strong>
-            <p>{{ ressource.annee|default:"Non renseignée" }}</p>
-        </li>
+<h3>Résumé</h3>
 
-        <li>
-            <strong>Date d'ajout</strong>
-            <p>{{ ressource.date_ajout|date:"d/m/Y" }}</p>
-        </li>
+<p>{{ ressource.resume|default:"Aucun résumé pour cette ressource." }}</p>
 
-    </ul>
-
-    <!-- Résumé -->
-    <h3>Résumé de la ressource</h3>
-
-    <div class="resource-summary">
-        {{ ressource.resume|default:"Aucun résumé pour cette ressource." }}
-    </div>
-
-    <a href="{% url 'catalogue:liste' %}">
-        ← Retour au catalogue
-    </a>
-
-</div>
+<p>
+    <a href="{% url 'catalogue:liste' %}">Retour au catalogue</a>
+</p>
 
 {% endblock %}
