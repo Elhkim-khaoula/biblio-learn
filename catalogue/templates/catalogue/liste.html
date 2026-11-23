@@ -6,101 +6,119 @@
 
 {% block content %}
 
-<div class="catalogue-container">
-
+<h2>
     {% if categorie %}
-        <h2>Catalogue : {{ categorie.nom }}</h2>
+        Catalogue : {{ categorie.nom }}
+    {% elif auteur %}
+        Catalogue : {{ auteur }}
     {% else %}
-        <h2>Catalogue</h2>
+        Catalogue
     {% endif %}
+</h2>
 
-    <p class="catalogue-count">
-        {{ ressources|length }} ressource(s) trouvée(s).
-    </p>
+<form method="get" action="{% url 'catalogue:liste' %}" class="filtres">
 
-    <!-- Recherche -->
-    <form method="get" class="catalogue-search">
-        <input
-            type="text"
-            name="q"
-            placeholder="Rechercher une ressource..."
-            value="{{ q|default:'' }}"
-        >
-        <button type="submit">Rechercher</button>
-    </form>
+    <input
+        type="text"
+        name="q"
+        value="{{ filtres.q }}"
+        placeholder="Titre ou nom d'auteur"
+    >
 
-    <p>
-        <a href="{% url 'catalogue:categories' %}">
-            Voir toutes les catégories
-        </a>
-    </p>
+    <select name="type">
+        <option value="">Tous les types</option>
 
-    <!-- Tableau -->
-    <div class="table-responsive">
-        <table class="catalogue-table">
+        {% for valeur, libelle in types %}
+            {% if valeur == filtres.type %}
+                <option value="{{ valeur }}" selected>{{ libelle }}</option>
+            {% else %}
+                <option value="{{ valeur }}">{{ libelle }}</option>
+            {% endif %}
+        {% endfor %}
+    </select>
 
-            <thead>
-                <tr>
-                    <th>Titre</th>
-                    <th>Type</th>
-                    <th>Catégorie</th>
-                    <th>Année</th>
-                    <th>Disponibilité</th>
-                </tr>
-            </thead>
+    <select name="categorie">
+        <option value="">Toutes les catégories</option>
 
-            <tbody>
+        {% for c in categories %}
+            {% if c.pk|stringformat:"s" == filtres.categorie %}
+                <option value="{{ c.pk }}" selected>{{ c.nom }}</option>
+            {% else %}
+                <option value="{{ c.pk }}">{{ c.nom }}</option>
+            {% endif %}
+        {% endfor %}
+    </select>
 
-                {% for ressource in ressources %}
+    <label>
+        {% if filtres.dispo %}
+            <input type="checkbox" name="dispo" value="1" checked>
+        {% else %}
+            <input type="checkbox" name="dispo" value="1">
+        {% endif %}
 
-                <tr>
-                    <td>
-                        <a
-                            class="resource-title"
-                            href="{% url 'catalogue:detail' ressource.pk %}"
-                        >
-                            {{ ressource.titre }}
-                        </a>
-                    </td>
+        Disponibles seulement
+    </label>
 
-                    <td>
-                        <span class="badge badge-type">
-                            {{ ressource.get_type_ressource_display }}
-                        </span>
-                    </td>
+    <button type="submit">Filtrer</button>
 
-                    <td>{{ ressource.categorie.nom }}</td>
+    <a href="{% url 'catalogue:liste' %}">Réinitialiser</a>
 
-                    <td>{{ ressource.annee|default:"-" }}</td>
+</form>
 
-                    <td>
-                        {% if ressource.disponible %}
-                            <span class="badge badge-ok">
-                                Disponible
-                            </span>
-                        {% else %}
-                            <span class="badge badge-ko">
-                                Indisponible
-                            </span>
-                        {% endif %}
-                    </td>
-                </tr>
+<p>{{ ressources|length }} ressource(s) trouvée(s).</p>
 
-                {% empty %}
+<table>
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteurs</th>
+            <th>Type</th>
+            <th>Catégorie</th>
+            <th>Année</th>
+            <th>Disponibilité</th>
+        </tr>
+    </thead>
 
-                <tr>
-                    <td colspan="5">
-                        Aucune ressource pour le moment.
-                    </td>
-                </tr>
+    <tbody>
+        {% for ressource in ressources %}
+            <tr>
+                <td>
+                    <a href="{% url 'catalogue:detail' ressource.pk %}">
+                        {{ ressource.titre }}
+                    </a>
+                </td>
 
-                {% endfor %}
+                <td>
+                    {% for a in ressource.auteurs.all %}
+                        <a href="{% url 'catalogue:par_auteur' a.pk %}">
+                            {{ a }}
+                        </a>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        -
+                    {% endfor %}
+                </td>
 
-            </tbody>
+                <td>{{ ressource.get_type_ressource_display }}</td>
 
-        </table>
-    </div>
+                <td>{{ ressource.categorie.nom }}</td>
 
-</div>
+                <td>{{ ressource.annee|default:"-" }}</td>
+
+                <td>
+                    {% if ressource.disponible %}
+                        <span class="badge badge-ok">Disponible</span>
+                    {% else %}
+                        <span class="badge badge-ko">Indisponible</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+        {% empty %}
+            <tr>
+                <td colspan="6">Aucune ressource pour le moment.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
 
 {% endblock %}

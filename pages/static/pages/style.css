@@ -504,3 +504,19 @@ footer p {
         padding: 22px;
     }
 }
+
+.filtres {
+    margin: 16px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.pagination {
+    margin: 16px 0;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
