@@ -1002,3 +1002,29 @@ table td a:hover {
     color: var(--text);
     margin: 10px 0 0;
 }
+
+.dernieres-parutions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.dernieres-parutions li {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    border-top: 4px solid var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.dernieres-parutions li::before {
+    content: "📚";
+    display: block;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.dernieres-parutions a {
+    color: var(--primary);
+    font-weight: 700;
+}

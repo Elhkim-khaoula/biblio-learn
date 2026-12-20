@@ -50,4 +50,22 @@
         </a>
     </p>
 
+    <h3>Dernières parutions</h3>
+
+<ul class="dernieres-parutions">
+
+    {% for ressource in dernieres_parutions %}
+
+        <li>
+            <a href="{% url 'catalogue:detail' ressource.pk %}">
+                {{ ressource.titre }}
+            </a>
+            ({{ ressource.annee }})
+        </li>
+
+    {% empty %}
+        <li>Aucune ressource disponible.</li>
+    {% endfor %}
+
+</ul>
 {% endblock %}

@@ -19,6 +19,8 @@ def accueil(request):
         ],
 
         "nb_ressources": Ressource.objects.count(),
+        
+        "dernieres_parutions": Ressource.objects.order_by("-annee")[:3],
     }
 
     return render(request, "pages/accueil.html", contexte)
