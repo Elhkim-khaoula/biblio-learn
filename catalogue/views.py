@@ -174,3 +174,36 @@ def creer(request):
 
     return render(request, "catalogue/formulaire.html", contexte)
 
+def modifier(request, pk):
+
+    ressource = get_object_or_404(Ressource, pk=pk)
+
+    if request.method == "POST":
+
+        form = RessourceForm(
+            request.POST,
+            instance=ressource
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                f"La ressource « {ressource.titre} » a été modifiée."
+            )
+
+            return redirect("catalogue:detail", pk=ressource.pk)
+
+    else:
+        form = RessourceForm(instance=ressource)
+
+    contexte = {
+        "form": form,
+        "titre_page": f"Modifier : {ressource.titre}",
+        "bouton": "Enregistrer",
+    }
+
+    return render(request, "catalogue/formulaire.html", contexte)
+
