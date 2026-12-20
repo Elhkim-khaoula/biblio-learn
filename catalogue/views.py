@@ -1,6 +1,8 @@
 from django.core.paginator import Paginator
 from django.db.models import Q, Count
-from django.shortcuts import get_object_or_404, render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+from .forms import RessourceForm
 from .models import Auteur, Categorie, Ressource
 
 PAR_PAGE = 3
@@ -142,4 +144,33 @@ def auteurs(request):
         "catalogue/auteurs.html",
         contexte
     )
+
+
+def creer(request):
+
+    if request.method == "POST":
+
+        form = RessourceForm(request.POST)
+
+        if form.is_valid():
+
+            ressource = form.save()
+
+            messages.success(
+                request,
+                f"La ressource « {ressource.titre} » a été créée."
+            )
+
+            return redirect("catalogue:detail", pk=ressource.pk)
+
+    else:
+        form = RessourceForm()
+
+    contexte = {
+        "form": form,
+        "titre_page": "Ajouter une ressource",
+        "bouton": "Créer",
+    }
+
+    return render(request, "catalogue/formulaire.html", contexte)
 

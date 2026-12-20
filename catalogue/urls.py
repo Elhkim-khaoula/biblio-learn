@@ -14,5 +14,7 @@ urlpatterns = [
     path("auteur/<int:pk>/", views.par_auteur, name="par_auteur"),
 
     path("auteurs/", views.auteurs, name="auteurs"),
+
+    path("nouvelle/", views.creer, name="creer"),
     
 ]

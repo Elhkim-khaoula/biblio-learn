@@ -1028,3 +1028,127 @@ table td a:hover {
     color: var(--primary);
     font-weight: 700;
 }
+
+/* ===== FORMULAIRE CRUD ===== */
+
+form.ressource-form {
+    width: 100%;
+    max-width: 800px;
+    padding: 30px;
+    margin: 25px 0;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(40, 35, 100, 0.08);
+    box-sizing: border-box;
+}
+
+.ressource-form p {
+    margin: 18px 0;
+}
+
+.ressource-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.ressource-form input:not([type="checkbox"]),
+.ressource-form select,
+.ressource-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dedeee;
+    border-radius: 10px;
+    background: #fafaff;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.ressource-form input:focus,
+.ressource-form select:focus,
+.ressource-form textarea:focus {
+    outline: none;
+    border-color: #6c63ff;
+}
+
+.ressource-form textarea {
+    resize: vertical;
+}
+
+.ressource-form input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 0 8px 0 0;
+    accent-color: #6c63ff;
+    vertical-align: middle;
+}
+
+.ressource-form #id_auteurs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    padding: 15px;
+    background: #f5f4ff;
+    border-radius: 12px;
+}
+
+.ressource-form #id_auteurs label {
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    margin: 0;
+}
+
+.ressource-form .helptext {
+    display: block;
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+
+.ressource-form button {
+    background: linear-gradient(120deg, #6c63ff, #8254ed);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.bouton-annuler {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #ede9fe;
+    color: #6c63ff;
+    border-radius: 10px;
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+/* ===== MESSAGES ===== */
+
+.messages {
+    list-style: none;
+    padding: 0;
+}
+
+.messages li {
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.messages .success {
+    background: #dcfce7;
+    color: #166534;
+    border-left: 4px solid #22c55e;
+}
+
+.errorlist {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+}
