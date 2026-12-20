@@ -35,6 +35,7 @@ class Ressource(models.Model):
     type_ressource = models.CharField(
         "Type", max_length=20, choices=TYPE_CHOIX, default="livre"
     )
+    isbn = models.CharField("ISBN", max_length=17, blank=True)
     resume = models.TextField("Résumé", blank=True)
     annee = models.PositiveIntegerField("Année", null=True, blank=True)
     disponible = models.BooleanField("Disponible", default=True)
