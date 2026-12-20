@@ -3,6 +3,35 @@ from django import forms
 from .models import Ressource, Categorie
 
 
+def isbn_valide(isbn):
+
+    if not isbn.isascii() or not isbn.isdigit():
+        return False
+
+    if len(isbn) == 13:
+
+        somme = 0
+
+        for i, chiffre in enumerate(isbn):
+
+            if i % 2 == 0:
+                somme += int(chiffre)
+            else:
+                somme += int(chiffre) * 3
+
+        return somme % 10 == 0
+
+    elif len(isbn) == 10:
+
+        somme = 0
+
+        for i, chiffre in enumerate(isbn):
+
+            somme += int(chiffre) * (10 - i)
+
+        return somme % 11 == 0
+
+    return False
 class RessourceForm(forms.ModelForm):
 
     class Meta:
@@ -49,11 +78,24 @@ class RessourceForm(forms.ModelForm):
         return annee
 
     def clean_isbn(self):
-        isbn = self.cleaned_data["isbn"].replace("-", "").replace(" ", "")
 
-        if isbn and (not isbn.isdigit() or len(isbn) not in (10, 13)):
+        isbn = self.cleaned_data["isbn"]
+
+        isbn = isbn.replace("-", "").replace(" ", "")
+
+        if not isbn:
+            return isbn
+
+        if not isbn.isascii() or not isbn.isdigit() or len(isbn) not in (10, 13):
+
             raise forms.ValidationError(
                 "L'ISBN doit contenir 10 ou 13 chiffres."
+            )
+
+        if not isbn_valide(isbn):
+
+            raise forms.ValidationError(
+                "ISBN invalide : clé de contrôle incorrecte."
             )
 
         return isbn
