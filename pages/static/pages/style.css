@@ -513,6 +513,114 @@ footer p {
     align-items: center;
 }
 
+/* =========================
+   FORMULAIRE DE FILTRES
+========================= */
+
+form.filtres {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: center;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 25px 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Champ de recherche */
+.filtres input[type="text"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #dedee8;
+    border-radius: 10px;
+    background: #f8f8fc;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* Listes déroulantes */
+.filtres select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dedee8;
+    border-radius: 10px;
+    background: #f8f8fc;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Focus */
+.filtres input[type="text"]:focus,
+.filtres select:focus {
+    outline: none;
+    border-color: #7857f5;
+    box-shadow: 0 0 0 3px rgba(120, 87, 245, 0.12);
+}
+
+/* Case à cocher */
+.filtres label {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Checkbox */
+.filtres input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #7857f5;
+    cursor: pointer;
+}
+
+/* Bouton Filtrer */
+.filtres button[type="submit"] {
+    width: 100%;
+    padding: 12px 20px;
+    background: #7857f5;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0;
+    transition: 0.2s;
+}
+
+.filtres button[type="submit"]:hover {
+    background: #6341df;
+}
+
+/* Bouton Réinitialiser */
+.filtres a {
+    display: block;
+    padding: 12px 20px;
+    text-align: center;
+    background: #f1edff;
+    color: #7857f5;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.filtres a:hover {
+    background: #e5ddff;
+}
+
 .pagination {
     margin: 16px 0;
     display: flex;
@@ -520,3 +628,342 @@ footer p {
     align-items: center;
 }
 
+/* =========================
+   PAGINATION
+========================= */
+
+nav.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 30px 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Boutons Précédent et Suivant */
+nav.pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    background: #7857f5;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+nav.pagination a:hover {
+    background: #6341df;
+    transform: translateY(-2px);
+}
+
+/* Numéro de page */
+nav.pagination span {
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    background: #ffffff;
+    padding: 12px 18px;
+    border: 1px solid #e5e5ef;
+    border-radius: 10px;
+}
+
+/* =========================
+   TABLEAU DU CATALOGUE
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+table thead {
+    background: #f0edff;
+}
+
+table th {
+    padding: 16px;
+    text-align: left;
+    color: #34334a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+table td {
+    padding: 16px;
+    border-bottom: 1px solid #eeeeF4;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+table tbody tr:hover {
+    background: #f9f7ff;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+table td a {
+    color: #7857f5;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+table td a:hover {
+    text-decoration: underline;
+}
+
+
+@media (max-width: 768px) {
+    form.filtres {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .filtres input[type="text"],
+    .filtres label {
+        grid-column: 1 / -1;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    nav.pagination {
+        gap: 8px;
+    }
+
+    nav.pagination a,
+    nav.pagination span {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+
+/* ===== FILTRES DU CATALOGUE ===== */
+
+#catalogue-filtres {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+    gap: 14px 16px;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    padding: 26px;
+    margin: 25px 0;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f7ff 100%);
+    border-radius: 22px;
+    box-shadow: 0 16px 40px rgba(72, 62, 160, 0.13);
+    border: 1px solid rgba(108, 99, 255, 0.16);
+    overflow: hidden;
+}
+
+#catalogue-filtres::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    background-size: 200% 100%;
+    animation: filter-gradient 5s ease infinite;
+}
+
+@keyframes filter-gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+#catalogue-filtres input[type="text"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+#catalogue-filtres select {
+    appearance: none;
+    width: 100%;
+    min-width: 190px;
+    min-height: 50px;
+    padding: 13px 42px 13px 16px;
+    border: 1px solid #e1e2f0;
+    border-radius: 12px;
+    background-color: #fafaff;
+    background-image: linear-gradient(45deg, transparent 50%, var(--primary) 50%), linear-gradient(135deg, var(--primary) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    min-height: 48px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+#catalogue-filtres input[type="text"]:hover,
+#catalogue-filtres select:hover {
+    border-color: #c8c5e8;
+    transform: translateY(-1px);
+}
+
+#catalogue-filtres input[type="text"]:focus,
+#catalogue-filtres select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.10);
+    transform: translateY(-2px);
+}
+
+#catalogue-filtres label {
+    grid-column: 3;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    min-height: 50px;
+    padding: 0 16px;
+    color: var(--text);
+    font-size: 14px;
+    border-radius: 12px;
+    background: rgba(108, 99, 255, 0.06);
+    border: 1px solid rgba(108, 99, 255, 0.12);
+}
+
+#catalogue-filtres input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--primary);
+}
+
+#catalogue-filtres button {
+    position: relative;
+    overflow: hidden;
+    width: auto;
+    min-width: 112px;
+    min-height: 50px;
+    border-radius: 12px;
+    background: linear-gradient(110deg, var(--primary), var(--secondary), var(--primary));
+    background-size: 220% 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.5s ease;
+}
+
+#catalogue-filtres button:hover {
+    transform: translateY(-3px);
+    background-position: 100% 50%;
+    box-shadow: 0 12px 24px rgba(108, 99, 255, 0.30);
+}
+
+#catalogue-filtres a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 16px;
+    text-align: center;
+    background: #ede9fe;
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+@media (min-width: 769px) {
+    #catalogue-filtres select,
+    #catalogue-filtres label,
+    #catalogue-filtres button {
+        align-self: stretch;
+    }
+}
+
+#catalogue-filtres a:hover {
+    background: #ddd6fe;
+    color: #5147d9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(108, 99, 255, 0.12);
+}
+
+/* ===== PAGINATION ===== */
+
+#catalogue-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+#catalogue-pagination a {
+    background: linear-gradient(
+        120deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color: white;
+    padding: 10px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+#catalogue-pagination a:hover {
+    background: #5147d9;
+    color: white;
+}
+
+#catalogue-pagination span {
+    background: white;
+    color: var(--dark);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+    #catalogue-filtres {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    #catalogue-filtres label,
+    #catalogue-filtres button,
+    #catalogue-filtres a {
+        grid-column: 1;
+    }
+
+    #catalogue-filtres button,
+    #catalogue-filtres a {
+        grid-column: 1;
+        width: 100%;
+    }
+
+    #catalogue-pagination {
+        flex-wrap: wrap;
+    }
+}

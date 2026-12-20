@@ -1,8 +1,17 @@
-
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 from .models import Auteur, Categorie, Ressource
 
+PAR_PAGE = 3
+
+
+def paginer(request, ressources):
+    paginator = Paginator(ressources, PAR_PAGE)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    params = request.GET.copy()
+    params.pop("page", None)
+    return page_obj, params.urlencode()
 
 def liste(request):
     ressources = Ressource.objects.select_related("categorie").prefetch_related(
@@ -28,8 +37,11 @@ def liste(request):
     if dispo:
         ressources = ressources.filter(disponible=True)
 
+    page_obj, querystring = paginer(request, ressources)
+
     contexte = {
-        "ressources": ressources,
+        "page_obj": page_obj,
+        "querystring": querystring,
         "types": Ressource.TYPE_CHOIX,
         "categories": Categorie.objects.all(),
         "filtres": {
@@ -51,12 +63,15 @@ def detail(request, pk):
 def par_categorie(request, pk):
     categorie = get_object_or_404(Categorie, pk=pk)
 
-    ressources = categorie.ressources.select_related("categorie").prefetch_related(
-        "auteurs"
-    )
+    ressources = categorie.ressources.select_related(
+        "categorie"
+    ).prefetch_related("auteurs")
+
+    page_obj, querystring = paginer(request, ressources)
 
     contexte = {
-        "ressources": ressources,
+        "page_obj": page_obj,
+        "querystring": querystring,
         "types": Ressource.TYPE_CHOIX,
         "categories": Categorie.objects.all(),
         "filtres": {},
@@ -69,12 +84,15 @@ def par_categorie(request, pk):
 def par_auteur(request, pk):
     auteur = get_object_or_404(Auteur, pk=pk)
 
-    ressources = auteur.ressources.select_related("categorie").prefetch_related(
-        "auteurs"
-    )
+    ressources = auteur.ressources.select_related(
+        "categorie"
+    ).prefetch_related("auteurs")
+
+    page_obj, querystring = paginer(request, ressources)
 
     contexte = {
-        "ressources": ressources,
+        "page_obj": page_obj,
+        "querystring": querystring,
         "types": Ressource.TYPE_CHOIX,
         "categories": Categorie.objects.all(),
         "filtres": {},
@@ -90,3 +108,5 @@ def categories(request):
         "catalogue/categories.html",
         {"categories": Categorie.objects.all()}
     )
+
+
