@@ -25,7 +25,7 @@ class RessourceForm(forms.ModelForm):
         }
 
         help_texts = {
-            "isbn": "10 ou 13 chiffres, tirets autorisés. Facultatif.",
+            "isbn": "10 ou 13 chiffres, tirets autorisés. Obligatoire pour un livre.",
         }
 
     def clean_titre(self):
@@ -57,6 +57,22 @@ class RessourceForm(forms.ModelForm):
             )
 
         return isbn
+    
+    def clean(self):
+
+        donnees = super().clean()
+
+        type_ressource = donnees.get("type_ressource")
+        isbn = donnees.get("isbn")
+
+        if type_ressource == "livre" and isbn == "":
+
+            self.add_error(
+                "isbn",
+                "L'ISBN est obligatoire pour un livre."
+            )
+
+        return donnees
 
 
 class CategorieForm(forms.ModelForm):
