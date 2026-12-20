@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Auteurs - BiblioLearn{% endblock %}
+
+{% block content %}
+
+<h2>Liste des auteurs</h2>
+
+<p>{{ auteurs|length }} auteur{{ auteurs|length|pluralize }}</p>
+
+<ul class="auteurs-list">
+
+    {% for auteur in auteurs %}
+
+        <li>
+            <a href="{% url 'catalogue:par_auteur' auteur.pk %}">
+                {{ auteur }}
+            </a>
+
+            <p>
+                {{ auteur.nb }} ressource{{ auteur.nb|pluralize }}
+            </p>
+        </li>
+
+    {% empty %}
+
+        <li>Aucun auteur disponible.</li>
+
+    {% endfor %}
+
+</ul>
+
+{% endblock %}

@@ -12,5 +12,7 @@ urlpatterns = [
     path("categorie/<int:pk>/", views.par_categorie, name="par_categorie"),
 
     path("auteur/<int:pk>/", views.par_auteur, name="par_auteur"),
+
+    path("auteurs/", views.auteurs, name="auteurs"),
     
 ]

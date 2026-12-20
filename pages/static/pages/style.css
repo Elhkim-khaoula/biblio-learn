@@ -967,3 +967,38 @@ table td a:hover {
         flex-wrap: wrap;
     }
 }
+
+
+/* LISTE DES AUTEURS */
+
+.auteurs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    list-style: none;
+}
+
+.auteurs-list li {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.auteurs-list li::before {
+    content: "👤";
+    display: block;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.auteurs-list a {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.auteurs-list p {
+    color: var(--text);
+    margin: 10px 0 0;
+}
