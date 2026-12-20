@@ -1186,12 +1186,6 @@ button.danger:hover {
 
 /* ===== ACTIONS CRUD ===== */
 
-.catalogue-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin: 20px 0;
-}
-
 a.btn-ajouter {
     display: inline-flex;
     align-items: center;
@@ -1257,4 +1251,12 @@ a.btn-supprimer:hover {
     gap: 12px;
     flex-wrap: wrap;
     margin: 25px 0;
+}
+
+.catalogue-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
 }

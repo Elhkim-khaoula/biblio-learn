@@ -1,6 +1,6 @@
 from datetime import date
 from django import forms
-from .models import Ressource
+from .models import Ressource, Categorie
 
 
 class RessourceForm(forms.ModelForm):
@@ -57,3 +57,15 @@ class RessourceForm(forms.ModelForm):
             )
 
         return isbn
+
+
+class CategorieForm(forms.ModelForm):
+
+    class Meta:
+        model = Categorie
+
+        fields = ["nom", "description"]
+
+        widgets = {
+            "description": forms.Textarea(attrs={"rows": 4}),
+        }

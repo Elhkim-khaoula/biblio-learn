@@ -2,7 +2,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q, Count
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
-from .forms import RessourceForm
+from .forms import RessourceForm, CategorieForm
 from .models import Auteur, Categorie, Ressource
 
 PAR_PAGE = 3
@@ -229,4 +229,32 @@ def supprimer(request, pk):
         "catalogue/confirmer_suppression.html",
         {"ressource": ressource},
     )
+
+def categorie_creer(request):
+
+    if request.method == "POST":
+
+        form = CategorieForm(request.POST)
+
+        if form.is_valid():
+
+            categorie = form.save()
+
+            messages.success(
+                request,
+                f"La catégorie « {categorie.nom} » a été créée."
+            )
+
+            return redirect("catalogue:par_categorie", pk=categorie.pk)
+
+    else:
+        form = CategorieForm()
+
+    contexte = {
+        "form": form,
+        "titre_page": "Ajouter une catégorie",
+        "bouton": "Créer",
+    }
+
+    return render(request, "catalogue/formulaire.html", contexte)
 
