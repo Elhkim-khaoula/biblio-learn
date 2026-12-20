@@ -1152,3 +1152,34 @@ form.ressource-form {
     border-radius: 8px;
     font-size: 14px;
 }
+
+/* ===== SUPPRESSION ===== */
+
+.suppression-card {
+    max-width: 700px;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border-top: 4px solid #dc2626;
+    box-shadow: 0 10px 30px rgba(40, 35, 100, 0.08);
+}
+
+.suppression-card form {
+    padding: 0;
+    margin: 20px 0 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+button.danger {
+    background: #dc2626;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button.danger:hover {
+    background: #b91c1c;
+}

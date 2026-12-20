@@ -207,3 +207,26 @@ def modifier(request, pk):
 
     return render(request, "catalogue/formulaire.html", contexte)
 
+def supprimer(request, pk):
+
+    ressource = get_object_or_404(Ressource, pk=pk)
+
+    if request.method == "POST":
+
+        titre = ressource.titre
+
+        ressource.delete()
+
+        messages.success(
+            request,
+            f"La ressource « {titre} » a été supprimée."
+        )
+
+        return redirect("catalogue:liste")
+
+    return render(
+        request,
+        "catalogue/confirmer_suppression.html",
+        {"ressource": ressource},
+    )
+

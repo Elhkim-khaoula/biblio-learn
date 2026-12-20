@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer - BiblioLearn{% endblock %}
+
+{% block content %}
+
+<h2>Supprimer une ressource</h2>
+
+<div class="suppression-card">
+
+    <p>
+        Voulez-vous vraiment supprimer
+        « <strong>{{ ressource.titre }}</strong> » ?
+    </p>
+
+    <p>Cette action est définitive.</p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <button type="submit" class="danger">
+            Oui, supprimer
+        </button>
+
+        <a href="{% url 'catalogue:detail' ressource.pk %}"
+           class="bouton-annuler">
+            Annuler
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
