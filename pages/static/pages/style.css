@@ -1183,3 +1183,78 @@ button.danger {
 button.danger:hover {
     background: #b91c1c;
 }
+
+/* ===== ACTIONS CRUD ===== */
+
+.catalogue-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin: 20px 0;
+}
+
+a.btn-ajouter {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(120deg, #6c63ff, #8254ed);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.2);
+}
+
+a.btn-ajouter:hover {
+    background: #5147d9;
+    color: white;
+}
+
+/* Boutons dans le tableau */
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+a.btn-modifier,
+a.btn-supprimer {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+a.btn-modifier {
+    background: #ede9fe;
+    color: #6c63ff;
+}
+
+a.btn-modifier:hover {
+    background: #6c63ff;
+    color: white;
+}
+
+a.btn-supprimer {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+a.btn-supprimer:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.crud-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}

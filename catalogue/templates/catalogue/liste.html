@@ -13,6 +13,13 @@
         Catalogue
     {% endif %}
 </h2>
+<div class="catalogue-actions">
+
+    <a href="{% url 'catalogue:creer' %}" class="btn-ajouter">
+        + Ajouter une ressource
+    </a>
+
+</div>
 
 <form method="get" action="{% url 'catalogue:liste' %}" id="catalogue-filtres" class="filtres">
 
@@ -99,6 +106,7 @@
             <th>Catégorie</th>
             <th>Année</th>
             <th>Disponibilité</th>
+            <th>Actions</th>
         </tr>
     </thead>
 
@@ -134,11 +142,26 @@
                         <span class="badge badge-ko">Indisponible</span>
                     {% endif %}
                 </td>
+                <td>
+                    <div class="table-actions">
+
+                        <a href="{% url 'catalogue:modifier' ressource.pk %}"
+                        class="btn-modifier">
+                            ✏ Modifier
+                        </a>
+
+                        <a href="{% url 'catalogue:supprimer' ressource.pk %}"
+                        class="btn-supprimer">
+                            🗑 Supprimer
+                        </a>
+
+                    </div>
+                </td>
             </tr>
 
         {% empty %}
             <tr>
-                <td colspan="6">Aucune ressource pour le moment.</td>
+                <td colspan="7">Aucune ressource pour le moment.</td>
             </tr>
         {% endfor %}
     </tbody>

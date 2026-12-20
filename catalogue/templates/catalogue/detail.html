@@ -33,11 +33,29 @@
 
     <li>Année : {{ ressource.annee|default:"non renseignée" }}</li>
     <li>Ajoutée le {{ ressource.date_ajout|date:"d/m/Y" }}</li>
+    <li>
+        <strong>ISBN :</strong>
+        {{ ressource.isbn|default:"Non renseigné" }}
+    </li>
 </ul>
 
 <h3>Résumé</h3>
 
 <p>{{ ressource.resume|default:"Aucun résumé pour cette ressource." }}</p>
+
+<div class="crud-actions">
+
+    <a href="{% url 'catalogue:modifier' ressource.pk %}"
+       class="btn-modifier">
+        ✏ Modifier
+    </a>
+
+    <a href="{% url 'catalogue:supprimer' ressource.pk %}"
+       class="btn-supprimer">
+        🗑 Supprimer
+    </a>
+
+</div>
 
 <p>
     <a href="{% url 'catalogue:liste' %}">Retour au catalogue</a>
