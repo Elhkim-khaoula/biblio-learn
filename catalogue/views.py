@@ -14,29 +14,46 @@ def paginer(request, ressources):
     return page_obj, params.urlencode()
 
 def liste(request):
-    ressources = Ressource.objects.select_related("categorie").prefetch_related(
-        "auteurs"
-    )
+    ressources = Ressource.objects.select_related(
+        "categorie"
+    ).prefetch_related("auteurs")
 
     q = request.GET.get("q", "").strip()
     type_choisi = request.GET.get("type", "")
     categorie_choisie = request.GET.get("categorie", "")
     dispo = request.GET.get("dispo") == "1"
+    tri = request.GET.get("tri", "")
 
     if q:
         ressources = ressources.filter(
-            Q(titre__icontains=q) | Q(auteurs__nom__icontains=q)
+            Q(titre__icontains=q) |
+            Q(auteurs__nom__icontains=q)
         ).distinct()
 
     if type_choisi:
-        ressources = ressources.filter(type_ressource=type_choisi)
+        ressources = ressources.filter(
+            type_ressource=type_choisi
+        )
 
     if categorie_choisie.isdigit():
-        ressources = ressources.filter(categorie_id=categorie_choisie)
+        ressources = ressources.filter(
+            categorie_id=categorie_choisie
+        )
 
     if dispo:
         ressources = ressources.filter(disponible=True)
 
+    # Tri des ressources
+    tris = {
+        "titre": "titre",
+        "recent": "-annee",
+        "ancien": "annee",
+    }
+
+    if tri in tris:
+        ressources = ressources.order_by(tris[tri])
+
+    # Pagination
     page_obj, querystring = paginer(request, ressources)
 
     contexte = {
@@ -49,6 +66,7 @@ def liste(request):
             "type": type_choisi,
             "categorie": categorie_choisie,
             "dispo": dispo,
+            "tri": tri,
         },
     }
 
